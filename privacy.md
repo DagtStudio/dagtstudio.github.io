@@ -4,7 +4,7 @@ permalink: /privacy.html
 
 # Privacy Policy — Jellush: Block Match & Blast
 
-**Effective date:** November 28, 2026
+**Effective date:** November 29, 2026
 
 **Developer:** DAGT Studio  
 **Privacy contact:** [info@dagtstudio.com](mailto:info@dagtstudio.com)
@@ -16,6 +16,10 @@ Jellush stores your levels, scores, stars, moves, settings and game progress on 
 Our general release uses Google AdMob for advertising. It does not use Firebase Analytics to send gameplay events or Firebase Crashlytics to send crash reports. The presence of test tools in earlier test builds does not mean those services are enabled for players.
 
 ## Advertising and privacy choices
+
+On versions that use regional advertising controls, Jellush first sends an HTTPS request to its country lookup service on Google Firebase Hosting. Hosting uses the connection's IP address to estimate the country. The game uses the country code for the current session to decide which age and advertising choices to show. The request does not include a player ID, an age answer or GPS coordinates. If the country cannot be determined, you can keep playing and the game skips ad requests.
+
+In the European Economic Area, the United Kingdom and Switzerland, these versions ask for an age range. The game saves the answer on your device and uses it to decide whether ads are allowed and which age protections to apply. Where ads are allowed, Google's consent tool may also display a privacy message. Google states that Firebase Hosting retains IP data for a few months for abuse detection and usage analysis. [Firebase privacy and retention information](https://firebase.google.com/support/privacy).
 
 When ads are enabled and requested, the Google Mobile Ads SDK collects and shares data with Google for advertising, analytics and fraud prevention. This includes:
 
@@ -30,9 +34,11 @@ Jellush may show banner, interstitial and rewarded ads. Where applicable, Google
 
 ## Purchases and support
 
-The first iOS release has in-app purchases switched off. If you test an iOS beta through TestFlight, Apple handles invitations and may share usage reports, crashes and feedback you submit with the developer. [Apple explains TestFlight privacy here](https://testflight.apple.com/).
+The first iOS TestFlight build, 1.0.0 (1), has purchases switched off. In versions that offer purchases, you can buy end-of-level ad removal, lifetime Jellush Plus or a weekly Jellush Plus subscription through the App Store or Google Play. The game uses the store's product and price information to show offers and checks transaction and subscription status to grant or restore benefits. The store handles payment and manages your subscription.
 
-Where purchases are available, the store processes the payment. Product identifiers, purchase tokens, transaction status and entitlements may be used to validate purchases and provide benefits. DAGT Studio does not receive your payment card details. If you email us, we receive the email address, message and any details you choose to send. We use them to respond to your request.
+If you test an iOS beta through TestFlight, Apple handles invitations and may share usage reports, crashes and feedback you submit with the developer. [Apple explains TestFlight privacy here](https://testflight.apple.com/).
+
+The game uses product identifiers and store-issued transaction information to recognize purchases. Payment card details stay with the payment provider. If you email us, we receive the email address, message and any details you choose to send. We use them to respond to your request.
 
 ## Data Retention and Deletion
 
