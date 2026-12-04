@@ -4,7 +4,7 @@ permalink: /privacy.html
 
 # Privacy Policy — Jellush: Block Match & Blast
 
-**Effective date:** November 29, 2026
+**Effective date:** December 4, 2026
 
 **Developer:** DAGT Studio  
 **Privacy contact:** [info@dagtstudio.com](mailto:info@dagtstudio.com)
@@ -20,6 +20,8 @@ Our general release uses Google AdMob for advertising. It does not use Firebase 
 On versions that use regional advertising controls, Jellush first sends an HTTPS request to its country lookup service on Google Firebase Hosting. Hosting uses the connection's IP address to estimate the country. The game uses the country code for the current session to decide which age and advertising choices to show. The request does not include a player ID, an age answer or GPS coordinates. If the country cannot be determined, you can keep playing and the game skips ad requests.
 
 In the European Economic Area, the United Kingdom and Switzerland, these versions ask for an age range. The game saves the answer on your device and uses it to decide whether ads are allowed and which age protections to apply. Where ads are allowed, Google's consent tool may also display a privacy message. Google states that Firebase Hosting retains IP data for a few months for abuse detection and usage analysis. [Firebase privacy and retention information](https://firebase.google.com/support/privacy).
+
+On iPhone and iPad, when the country check returns Brazil, Jellush uses Apple's Declared Age Range service on supported devices to check whether your shared age range starts at 18 or above. You can keep playing if you choose not to share an age range. If the service is unavailable or the result does not confirm you are at least 18, Jellush keeps ads off. The game uses the result in memory for its advertising decision. It does not send the age range to AdMob, Firebase, or the country lookup service. The usual advertising privacy choices still apply when ads are available.
 
 When ads are enabled and requested, the Google Mobile Ads SDK collects and shares data with Google for advertising, analytics and fraud prevention. This includes:
 
