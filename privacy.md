@@ -4,7 +4,7 @@ permalink: /privacy.html
 
 # Privacy Policy — Jellush: Block Match & Blast
 
-**Last revised:** December 19, 2026
+**Last revised:** December 20, 2026
 
 **Developer:** DAGT Studio<br>
 **Privacy contact:** [info@dagtstudio.com](mailto:info@dagtstudio.com)
@@ -14,6 +14,24 @@ permalink: /privacy.html
 Jellush stores your levels, scores, stars, moves, settings and game progress on your iPhone, iPad or Android device so you can return to your game. You can play without creating a game account. You can clear game data in Android's app settings. On iPhone or iPad, deleting the app removes its local container. Offloading the app keeps documents and data. A device backup may restore some progress, depending on your backup settings.
 
 Our general release uses Google AdMob for advertising. It does not use Firebase Analytics to send gameplay events or Firebase Crashlytics to send crash reports. The presence of test tools in earlier test builds does not mean those services are enabled for players.
+
+## Android 1.1.0 closed test
+
+The following changes apply to the Android test version. They do not change how earlier versions save your game.
+
+### Google Play Games and automatic saves
+
+When you open the test version, Google Play Games can check your sign-in status and provide your player identity. If you are signed in, Jellush can read and sync your game through Google Play Games Saved Games. **If your account has no cloud copy, the game may upload your existing progress automatically, including after an update.** You can play locally while signed out. Check the account selected for Jellush in [Play Games settings](https://support.google.com/googleplay/answer/14754238?hl=en) before opening the game on a shared device.
+
+Jellush uses a digest of your player ID and the save revision to match progress to your account. Saves can contain completed levels, stars, scores, unfinished moves, balances and items. If you have received consumable purchases, the save can also contain the product and a delivery record to prevent duplicate grants. Device preferences, invitation gifts and verified store entitlements are excluded from the cloud copy. Google also processes game account information, usage and diagnostic data as described in its [Play Games data guide](https://developer.android.com/games/pgs/data-collection).
+
+Check sync status in **Settings → Gameplay**. If copies conflict, you may be asked which one to keep. Clearing app data or uninstalling the game does not delete a cloud save. You can [delete game data in Google Play Games](https://support.google.com/googleplay/answer/9130646?hl=en). If your device loses its record of the account link, signing back in with local progress may create a new cloud copy. For help, contact [info@dagtstudio.com](mailto:info@dagtstudio.com). Never send passwords, recovery codes or full purchase receipts.
+
+### Test access, invitations and age protections
+
+Google Play can provide an installation referral when you first launch the game. Jellush can keep a valid invitation code on your device so you can use it later. It does not read your address book. A Play Games sign-in does not enroll you in rankings or invitations. These features require separate participation, are limited to players aged 18 or older and may be unavailable during testing.
+
+Where regional protections apply, including in the United States, the game may check eligibility through Google Play Age Signals. If Firebase cannot provide a country code, a backup service on Cloudflare may use your connection's IP address to estimate your country for privacy and age protections. The lookup sends no age answer, player ID or GPS coordinates. Online requests can also expose connection information such as IP addresses to the service handling the request.
 
 ## Advertising and privacy choices
 
