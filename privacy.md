@@ -4,9 +4,9 @@ permalink: /privacy.html
 
 # Privacy Policy — Jellush: Block Match & Blast
 
-**Effective date:** December 4, 2026
+**Last revised:** December 19, 2026
 
-**Developer:** DAGT Studio  
+**Developer:** DAGT Studio<br>
 **Privacy contact:** [info@dagtstudio.com](mailto:info@dagtstudio.com)
 
 ## Your game on your device
@@ -21,7 +21,7 @@ On versions that use regional advertising controls, Jellush first sends an HTTPS
 
 In the European Economic Area, the United Kingdom and Switzerland, these versions ask for an age range. The game saves the answer on your device and uses it to decide whether ads are allowed and which age protections to apply. Where ads are allowed, Google's consent tool may also display a privacy message. Google states that Firebase Hosting retains IP data for a few months for abuse detection and usage analysis. [Firebase privacy and retention information](https://firebase.google.com/support/privacy).
 
-On iPhone and iPad, when the country check returns Brazil, Jellush uses Apple's Declared Age Range service on supported devices to check whether your shared age range starts at 18 or above. You can keep playing if you choose not to share an age range. If the service is unavailable or the result does not confirm you are at least 18, Jellush keeps ads off. The game uses the result in memory for its advertising decision. It does not send the age range to AdMob, Firebase, or the country lookup service. The usual advertising privacy choices still apply when ads are available.
+In Brazil, supported versions use Google Play Age Signals or Apple's Declared Age Range to apply age protections. You can keep playing if you decline to share your age range. If the service is unavailable or the result does not confirm that your age range starts at 18 or above, these versions keep ads off. The game uses the result in memory on your device and does not send your age range to AdMob, Firebase or the country lookup service. Other advertising privacy choices continue to apply.
 
 When ads are enabled and requested, the Google Mobile Ads SDK collects and shares data with Google for advertising, analytics and fraud prevention. This includes:
 
@@ -30,11 +30,11 @@ When ads are enabled and requested, the Google Mobile Ads SDK collects and share
 - Diagnostics, such as launch time, hangs and energy use.
 - Device identifiers, such as the Android advertising ID when available and the app set ID.
 
-**Tracking permission on iPhone and iPad.** Starting with version 1.0.0 (build 5), Jellush asks for Apple's tracking permission if the game's age and regional checks allow it and you have not already made a choice. With your permission, our advertising partners can use your device's advertising identifier to measure how ads perform across other companies' apps and websites. Google may then show a separate consent form if your region requires one. If you decline, your device restricts tracking, or you later turn permission off, Jellush keeps ads off and you can keep playing. You can change your choice in your device's Tracking settings. [Apple's guide to tracking permissions](https://support.apple.com/en-us/102420).
+**Tracking permission on iPhone and iPad.** Where age and regional checks allow, the game may request Apple's tracking permission. With your permission, advertising partners can use your device's advertising identifier to measure ad performance across other companies' apps and websites. If you decline, turn permission off later or your device restricts tracking, the identifier remains unavailable for tracking. You can keep playing. On supported versions, ads that do not require tracking may still appear if your other privacy choices and regional rules allow them. You can change your choice in your device's Tracking settings. [Apple's guide to tracking permissions](https://support.apple.com/en-us/102420).
 
 On iOS, Google describes its Mobile Ads SDK as potentially processing IP addresses to estimate coarse location, app or developer-scoped device identifiers, ads seen, launches, taps, video views, performance information and SDK diagnostics. Google and participating ad partners may use this information to deliver and measure ads, improve performance and prevent fraud. A rewarded ad can give you an in-game benefit when the game receives the completion event. The iOS advertising configuration disables publisher first-party ID and publisher privacy personalization. The ad and consent SDKs may still make network requests and process data when their functions are used. See [Google's iOS SDK data disclosures](https://developers.google.com/admob/ios/privacy/data-disclosure).
 
-Jellush may show banner, interstitial and rewarded ads. Where applicable, Google's consent tools provide advertising privacy choices. You can revisit the available choices through the game's advertising privacy settings. Android also provides system controls for your advertising ID. On Android, depending on your region and choices, ads may be personalized, non-personalized or limited. On iOS, availability depends on the game's advertising eligibility checks and the consent SDK's response. AdMob encrypts these transmissions in transit. Google's processing and retention are described in [Google's Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
+Jellush may show banner, interstitial and rewarded ads. Where applicable, Google's consent tools provide advertising privacy choices. You can revisit the available choices through the game's advertising privacy settings. Android also provides system controls for your advertising ID. In the current releases Jellush disables publisher ad personalization on Android and iOS. Depending on regional permissions, age protections and your choices, ads may be non-personalized, limited or unavailable. For [programmatic limited ads](https://support.google.com/admob/answer/10105530?hl=en), Google may use cookies and local storage solely to detect invalid traffic and prevent fraud. AdMob encrypts these transmissions in transit. Google's processing and retention are described in [Google's Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## Purchases and support
 
@@ -112,8 +112,8 @@ Updates will be published on this page with a revised effective date.
 
 For privacy questions, data requests, or other inquiries:
 
-**DAGT Studio**  
-Email: info@dagtstudio.com  
+**DAGT Studio**<br>
+Email: info@dagtstudio.com<br>
 Website: https://dagtstudio.github.io/
 
 [Jellush player support](support.html) · [Türkçe oyuncu desteği](destek.html)
