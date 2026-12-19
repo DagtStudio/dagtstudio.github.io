@@ -27,9 +27,38 @@ Jellush uses a digest of your player ID and the save revision to match progress 
 
 Check sync status in **Settings → Gameplay**. If copies conflict, you may be asked which one to keep. Clearing app data or uninstalling the game does not delete a cloud save. You can [delete game data in Google Play Games](https://support.google.com/googleplay/answer/9130646?hl=en). If your device loses its record of the account link, signing back in with local progress may create a new cloud copy. For help, contact [info@dagtstudio.com](mailto:info@dagtstudio.com). Never send passwords, recovery codes or full purchase receipts.
 
-### Test access, invitations and age protections
+### Optional online features for three testers
 
-Google Play can provide an installation referral when you first launch the game. Jellush can keep a valid invitation code on your device so you can use it later. It does not read your address book. A Play Games sign-in does not enroll you in rankings or invitations. These features require separate participation, are limited to players aged 18 or older and may be unavailable during testing.
+In Android build 15, invitations and rankings are available only to three approved testers aged 18 or older. **Online test access ends at 00:00 UTC on January 19, 2027.** You can play locally without joining. Signing in to Play Games for cloud saves does not enroll you in these features.
+
+To join, open **Invite & earn** and sign in with Google. The game first creates a private session. Our test service checks the signature, issuer, intended recipient, timing and session challenge in Google's identity token. On first connection, it requires a verified Gmail address. It uses the address only to compare its SHA-256 hash with the three approved entries. The test database on Cloudflare D1 links two keyed hashes (HMACs), one derived from the approved entry and one from the Google account ID. It does not store the email address or identity token. After the first match, access depends on the linked account ID.
+
+We retain this separate access record through the test, including if you delete your game profile, to prevent another account from taking your place. We use it during test closeout to verify outstanding deletion requests. Ending test access does not itself delete your profile.
+
+### Invitations and rankings
+
+Share your invitation link or code only with someone you choose. Google Play may pass the code to the game when the recipient installs it. The game can keep the code on the device and apply it when an eligible player joins or is already connected. The game does not read your address book. We record which profiles are linked, verified progress and rewards. The inviter can see progress counts, without your name or contact details.
+
+You can use invitations privately. If you also join the ranking, **only verified testers can see your chosen nickname, optional flag, rank and score** on the leaderboard. You can change or remove your flag. People who open the leaderboard without verified access receive no player entries.
+
+### How we verify play and purchases
+
+Our service uses Cloudflare Workers, Durable Objects and D1. Google Play Integrity helps check the app version, signature, license and device using a time-limited challenge and a digest of the request. For eligible games we send the level, rules version, attempt reference and moves to replay the game and verify scores or invitation progress. Unsent results can wait on the device until it reconnects. Ordinary moves are processed in memory. If a result needs review, its moves are scheduled for removal after 29 days. Scheduled cleanup runs twice a day and can be delayed by outages or a backlog.
+
+For eligible test purchases, we may exchange a pseudonymous account reference, product ID, Google Play purchase token and purchase or subscription status with Google Play. We use these to verify benefits and prevent duplicate grants. The ranking database keeps order digests and benefit records. It does not store full receipts. Attempt-specific benefits are scheduled for cleanup seven days after expiry. For some rewarded ads, the app may supply AdMob with an attempt reference and reward type. A local reward does not guarantee that a score can be verified.
+
+### Deleting your test profile
+
+Use **Invite & earn → My account → Delete account** or enter your unused 64-character recovery code on the [online profile deletion page](https://jellush-rank-production.dagtstudio.workers.dev/delete). Your invitation code cannot delete a profile. For help, contact [info@dagtstudio.com](mailto:info@dagtstudio.com). Never email a recovery code. Deleting your profile does not delete your local progress or Google Play Games save, or cancel a subscription.
+
+We keep profile and recovery identifiers, scores, verification decisions, timestamps, invitation links and reward records while your profile exists. Sessions expire after 90 days unless renewed. Profile deletion removes the active profile and its linked gameplay and invitation records. Separate safeguards remain in addition to the test access record described above.
+
+- A session digest lets us confirm a repeated deletion request for seven days.
+- A keyed digest of the linked Google account ID prevents repeat invitation rewards for 90 days after deletion. These two records are removed during cleanup after their respective periods.
+- A keyed digest of the original random registration request remains indefinitely, without a profile link, to prevent an old request from recreating a deleted profile.
+- We keep monthly counts of deletion operations for three full calendar years after the month ends. The counts contain no player identifiers.
+
+### Regional age protections
 
 Where regional protections apply, including in the United States, the game may check eligibility through Google Play Age Signals. If Firebase cannot provide a country code, a backup service on Cloudflare may use your connection's IP address to estimate your country for privacy and age protections. The lookup sends no age answer, player ID or GPS coordinates. Online requests can also expose connection information such as IP addresses to the service handling the request.
 
