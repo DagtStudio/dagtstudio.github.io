@@ -4,7 +4,7 @@ permalink: /privacy.html
 
 # Privacy Policy — Jellush: Block Match & Blast
 
-**Last revised:** December 20, 2026
+**Last revised** December 21, 2026
 
 **Developer:** DAGT Studio<br>
 **Privacy contact:** [info@dagtstudio.com](mailto:info@dagtstudio.com)
@@ -15,43 +15,43 @@ Jellush stores your levels, scores, stars, moves, settings and game progress on 
 
 Our general release uses Google AdMob for advertising. It does not use Firebase Analytics to send gameplay events or Firebase Crashlytics to send crash reports. The presence of test tools in earlier test builds does not mean those services are enabled for players.
 
-## Android 1.1.0 closed test
+## Android 1.1.0
 
-The following changes apply to the Android test version. They do not change how earlier versions save your game.
+The features below apply to Jellush 1.1.0 on Android. Availability depends on the version, account, region and service status. Earlier versions keep their existing save behavior.
 
 ### Google Play Games and automatic saves
 
-When you open the test version, Google Play Games can check your sign-in status and provide your player identity. If you are signed in, Jellush can read and sync your game through Google Play Games Saved Games. **If your account has no cloud copy, the game may upload your existing progress automatically, including after an update.** You can play locally while signed out. Check the account selected for Jellush in [Play Games settings](https://support.google.com/googleplay/answer/14754238?hl=en) before opening the game on a shared device.
+When you open Jellush, Google Play Games can check your sign-in status and provide your player identity. If you are signed in, Jellush can read and sync your game through Google Play Games Saved Games. **If your account has no cloud copy, the game may upload your existing progress automatically, including after an update.** You can play locally while signed out. Check the account selected for Jellush in [Play Games settings](https://support.google.com/googleplay/answer/14754238?hl=en) before opening the game on a shared device.
 
 Jellush uses a digest of your player ID and the save revision to match progress to your account. Saves can contain completed levels, stars, scores, unfinished moves, balances and items. If you have received consumable purchases, the save can also contain the product and a delivery record to prevent duplicate grants. Device preferences, invitation gifts and verified store entitlements are excluded from the cloud copy. Google also processes game account information, usage and diagnostic data as described in its [Play Games data guide](https://developer.android.com/games/pgs/data-collection).
 
-Check sync status in **Settings → Gameplay**. If copies conflict, you may be asked which one to keep. Clearing app data or uninstalling the game does not delete a cloud save. You can [delete game data in Google Play Games](https://support.google.com/googleplay/answer/9130646?hl=en). If your device loses its record of the account link, signing back in with local progress may create a new cloud copy. For help, contact [info@dagtstudio.com](mailto:info@dagtstudio.com). Never send passwords, recovery codes or full purchase receipts.
+Check sync status in **Settings → Gameplay**. A save can wait on the device for confirmation. Before switching phones, clearing data or uninstalling, confirm that the latest progress is available on the new device. If copies conflict, you may be asked which one to keep. Clearing app data or uninstalling the game does not delete a cloud save. You can [delete game data in Google Play Games](https://support.google.com/googleplay/answer/9130646?hl=en). If your device loses its record of the account link, signing back in with local progress may create a new cloud copy. For help, contact [info@dagtstudio.com](mailto:info@dagtstudio.com). Never send passwords, recovery codes or full purchase receipts.
 
-### Optional online features for three testers
+### Optional online profiles
 
-In Android build 15, invitations and rankings are available only to three approved testers aged 18 or older. **Online test access ends at 00:00 UTC on January 19, 2027.** You can play locally without joining. Signing in to Play Games for cloud saves does not enroll you in these features.
+Eligible players aged 18 or older can join World rankings or use Invite & earn. You can play locally without joining. Signing in to Play Games for cloud saves does not enroll you in either feature.
 
-To join, open **Invite & earn** and sign in with Google. The game first creates a private session. Our test service checks the signature, issuer, intended recipient, timing and session challenge in Google's identity token. On first connection, it requires a verified Gmail address. It uses the address only to compare its SHA-256 hash with the three approved entries. The test database on Cloudflare D1 links two keyed hashes (HMACs), one derived from the approved entry and one from the Google account ID. It does not store the email address or identity token. After the first match, access depends on the linked account ID.
+The two features use a shared online profile. If you link a Google account, we use a Google identity token to verify the account and a keyed digest of its account ID to link the profile and help recover access. We verify the token's signature, issuer, audience, time and the sign-in challenge. The production profile database does not store the token or your Google email address.
 
-We retain this separate access record through the test, including if you delete your game profile, to prevent another account from taking your place. We use it during test closeout to verify outstanding deletion requests. Ending test access does not itself delete your profile.
+During the separate closed test, online access is limited to three approved testers until January 19, 2027 at 00:00 UTC. The test service compares a hash of a verified Gmail address against the approved list on first connection. It keeps keyed digests of the matched entry and account ID in a separate test database through test closeout, including after profile deletion, to prevent reassignment and check outstanding deletion requests. Ending test access does not delete the profile. The public service uses its own database.
 
 ### Invitations and rankings
 
 Share your invitation link or code only with someone you choose. Google Play may pass the code to the game when the recipient installs it. The game can keep the code on the device and apply it when an eligible player joins or is already connected. The game does not read your address book. We record which profiles are linked, verified progress and rewards. The inviter can see progress counts, without your name or contact details.
 
-You can use invitations privately. If you also join the ranking, **only verified testers can see your chosen nickname, optional flag, rank and score** on the leaderboard. You can change or remove your flag. People who open the leaderboard without verified access receive no player entries.
+Invitations can be used with a private profile. If you join the public ranking, people viewing the leaderboard, including players without a profile, can see listed players’ chosen nicknames, optional flags, ranks and scores. The public list shows up to 100 players and normally refreshes twice a day. You can change or remove your flag. During the closed test, access to the test leaderboard is limited to verified testers.
 
 ### How we verify play and purchases
 
-Our service uses Cloudflare Workers, Durable Objects and D1. Google Play Integrity helps check the app version, signature, license and device using a time-limited challenge and a digest of the request. For eligible games we send the level, rules version, attempt reference and moves to replay the game and verify scores or invitation progress. Unsent results can wait on the device until it reconnects. Ordinary moves are processed in memory. If a result needs review, its moves are scheduled for removal after 29 days. Scheduled cleanup runs twice a day and can be delayed by outages or a backlog.
+Our service uses Cloudflare Workers, Durable Objects and D1. Google Play Integrity helps check the app version, signature, license and device using a time-limited challenge and a digest of the request. For eligible attempts the game can send the level, rules version, attempt reference and moves to check scores or invitation progress. Some results are checked by replaying moves. We also use device key information, verification decisions and short-lived proofs to check later attempts. Unsent results can wait on the device until it reconnects. Ordinary moves are processed in memory. If a result needs review, its moves are scheduled for removal after 29 days. Scheduled cleanup runs twice a day and can be delayed by outages or a backlog.
 
-For eligible test purchases, we may exchange a pseudonymous account reference, product ID, Google Play purchase token and purchase or subscription status with Google Play. We use these to verify benefits and prevent duplicate grants. The ranking database keeps order digests and benefit records. It does not store full receipts. Attempt-specific benefits are scheduled for cleanup seven days after expiry. For some rewarded ads, the app may supply AdMob with an attempt reference and reward type. A local reward does not guarantee that a score can be verified.
+For eligible purchases, we may exchange a pseudonymous account reference, product ID, Google Play purchase token and purchase or subscription status with Google Play. We use these to verify benefits and prevent duplicate grants. The ranking database keeps order digests and benefit records. It does not store full receipts. Attempt-specific benefits are scheduled for cleanup seven days after expiry. For some rewarded ads, the app may supply AdMob with an attempt reference and reward type. A local reward does not guarantee that a score can be verified.
 
-### Deleting your test profile
+### Deleting an online profile
 
 Use **Invite & earn → My account → Delete account** or enter your unused 64-character recovery code on the [online profile deletion page](https://jellush-rank-production.dagtstudio.workers.dev/delete). Your invitation code cannot delete a profile. For help, contact [info@dagtstudio.com](mailto:info@dagtstudio.com). Never email a recovery code. Deleting your profile does not delete your local progress or Google Play Games save, or cancel a subscription.
 
-We keep profile and recovery identifiers, scores, verification decisions, timestamps, invitation links and reward records while your profile exists. Sessions expire after 90 days unless renewed. Profile deletion removes the active profile and its linked gameplay and invitation records. Separate safeguards remain in addition to the test access record described above.
+We keep profile and recovery identifiers, scores, verification decisions, timestamps, invitation links and reward records while your profile exists. Sessions expire after 90 days unless renewed. Profile deletion removes the active profile and its linked gameplay and invitation records. The following safeguards continue after deletion. For closed testers, the separate access record described above also remains through test closeout.
 
 - A session digest lets us confirm a repeated deletion request for seven days.
 - A keyed digest of the linked Google account ID prevents repeat invitation rewards for 90 days after deletion. These two records are removed during cleanup after their respective periods.
@@ -85,7 +85,7 @@ Jellush may show banner, interstitial and rewarded ads. Where applicable, Google
 
 ## Purchases and support
 
-The first iOS TestFlight build, 1.0.0 (1), has purchases switched off. In versions that offer purchases, you can buy end-of-level ad removal, lifetime Jellush Plus or a weekly Jellush Plus subscription through the App Store or Google Play. The game uses the store's product and price information to show offers and checks transaction and subscription status to grant or restore benefits. The store handles payment and manages your subscription.
+The first iOS TestFlight build, 1.0.0 (1), has purchases switched off. In versions that offer purchases, you can buy end-of-level ad removal, lifetime Jellush Plus or a weekly Jellush Plus subscription through the App Store or Google Play. Android 1.1.0 also offers consumable items such as extra moves and boosters. The game uses the store's product and price information to show offers and checks transaction and subscription status to grant or restore benefits. The store handles payment and manages your subscription.
 
 If you test an iOS beta through TestFlight, Apple handles invitations and may share usage reports, crashes and feedback you submit with the developer. [Apple explains TestFlight privacy here](https://testflight.apple.com/).
 
@@ -143,7 +143,7 @@ Depending on your location and applicable law, you may have rights to:
 - Object to or restrict certain processing activities
 - Manage relevant advertising privacy preferences
 
-To exercise applicable rights, contact:
+To exercise applicable rights, contact us at the address below.
 
 **info@dagtstudio.com**
 
