@@ -4,7 +4,7 @@ permalink: /privacy.html
 
 # Privacy Policy — Jellush: Block Match & Blast
 
-**Last revised** December 21, 2026
+**Last revised** December 29, 2026
 
 **Developer:** DAGT Studio<br>
 **Privacy contact:** [info@dagtstudio.com](mailto:info@dagtstudio.com)
@@ -82,6 +82,12 @@ When ads are enabled and requested, the Google Mobile Ads SDK collects and share
 On iOS, Google describes its Mobile Ads SDK as potentially processing IP addresses to estimate coarse location, app or developer-scoped device identifiers, ads seen, launches, taps, video views, performance information and SDK diagnostics. Google and participating ad partners may use this information to deliver and measure ads, improve performance and prevent fraud. A rewarded ad can give you an in-game benefit when the game receives the completion event. The iOS advertising configuration disables publisher first-party ID and publisher privacy personalization. The ad and consent SDKs may still make network requests and process data when their functions are used. See [Google's iOS SDK data disclosures](https://developers.google.com/admob/ios/privacy/data-disclosure).
 
 Jellush may show banner, interstitial and rewarded ads. Where applicable, Google's consent tools provide advertising privacy choices. You can revisit the available choices through the game's advertising privacy settings. Android also provides system controls for your advertising ID. In the current releases Jellush disables publisher ad personalization on Android and iOS. Depending on regional permissions, age protections and your choices, ads may be non-personalized, limited or unavailable. For [programmatic limited ads](https://support.google.com/admob/answer/10105530?hl=en), Google may use cookies and local storage solely to detect invalid traffic and prevent fraud. AdMob encrypts these transmissions in transit. Google's processing and retention are described in [Google's Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
+
+**Ad auctions.** When your choices and the game's age and regional checks allow an ad request, Google AdMob can ask several partners to bid for the same ad space. Depending on the app version and which partners are enabled, these can include [Unity Ads](https://unity.com/legal/game-player-and-app-user-privacy-policy), [InMobi Exchange](https://advertising.inmobi.com/privacy-policy), [PubMatic](https://pubmatic.com/legal/privacy-policy/) and [Magnite](https://www.magnite.com/legal/advertising-platform-privacy-policy/).
+
+A partner may receive a request even if its ad is never shown. The request can include the app name, ad format, device and operating system information, IP address, approximate location, privacy choices and permitted identifiers. Partners use this information to bid, deliver and measure ads, and detect fraud. Where your choices and device permissions allow, partners may use advertising identifiers to measure ads across apps. Versions that include the Unity Ads SDK also instruct it to disable personalized ads.
+
+You can review your choices in the game's advertising privacy settings and in your device settings. For partner-specific options, see [InMobi's opt-out page](https://advertising.inmobi.com/page/opt-out/), [PubMatic's privacy choices](https://pubmatic.com/legal/your-privacy-choices/) and the privacy policies linked above.
 
 ## Purchases and support
 

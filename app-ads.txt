@@ -1,1 +1,7 @@
 google.com, pub-3841642855306496, DIRECT, f08c47fec0942fa0
+
+# Unity Ads
+unity.com, 173287420, DIRECT, 96cabb5fbdde37a7
+
+# Magnite DV+ (Google Open Bidding)
+rubiconproject.com, 22884, DIRECT, 0bfd66d529a55807
