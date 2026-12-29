@@ -31,7 +31,7 @@ Check sync status in **Settings → Gameplay**. A save can wait on the device fo
 
 Players aged 18 or older can choose to use Invite & earn. You can play locally without joining. Signing in to Play Games for cloud saves does not enroll you in invitations.
 
-Invitations use a private online profile. If you already have a profile, you can continue to use it. If you link a Google account, we use a Google identity token to verify the account and a keyed digest of its account ID to link the profile and help recover access. We verify the token's signature, issuer, audience, time and the sign-in challenge. The production profile database does not store the token or your Google email address.
+Invitations use a private online profile. If you already have a profile, you can continue to use it. If you link a Google account, Google may include your name and email address in the identity token sent to our service. We use the token to verify the account. We check its signature, issuer, audience, time and sign-in challenge. A keyed digest of the Google account ID helps us link the profile, recover access and prevent repeated rewards. The production profile database does not store the token, your Google name or your Google email address.
 
 During the separate closed test, online access is limited to three approved testers until January 19, 2027 at 00:00 UTC. The test service compares a hash of a verified Gmail address against the approved list on first connection. It keeps keyed digests of the matched entry and account ID in a separate test database through test closeout, including after profile deletion, to prevent reassignment and check outstanding deletion requests. Ending test access does not delete the profile. The public service uses its own database.
 
@@ -83,9 +83,13 @@ On iOS, Google describes its Mobile Ads SDK as potentially processing IP address
 
 Jellush may show banner, interstitial and rewarded ads. Where applicable, Google's consent tools provide advertising privacy choices. You can revisit the available choices through the game's advertising privacy settings. Android also provides system controls for your advertising ID. In the current releases Jellush disables publisher ad personalization on Android and iOS. Depending on regional permissions, age protections and your choices, ads may be non-personalized, limited or unavailable. For [programmatic limited ads](https://support.google.com/admob/answer/10105530?hl=en), Google may use cookies and local storage solely to detect invalid traffic and prevent fraud. AdMob encrypts these transmissions in transit. Google's processing and retention are described in [Google's Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
 
-**Ad auctions.** When your choices and the game's age and regional checks allow an ad request, Google AdMob can ask several partners to bid for the same ad space. Depending on the app version and which partners are enabled, these can include [Unity Ads](https://unity.com/legal/game-player-and-app-user-privacy-policy), [InMobi Exchange](https://advertising.inmobi.com/privacy-policy), [PubMatic](https://pubmatic.com/legal/privacy-policy/) and [Magnite](https://www.magnite.com/legal/advertising-platform-privacy-policy/).
+### Advertising partners and ad auctions
 
-A partner may receive a request even if its ad is never shown. The request can include the app name, ad format, device and operating system information, IP address, approximate location, privacy choices and permitted identifiers. Partners use this information to bid, deliver and measure ads, and detect fraud. Where your choices and device permissions allow, partners may use advertising identifiers to measure ads across apps. Versions that include the Unity Ads SDK also instruct it to disable personalized ads.
+Android release 26 includes the [Unity Ads](https://unity.com/legal/game-player-and-app-user-privacy-policy) and [Mintegral](https://www.mintegral.com/en/privacy) advertising SDKs. When the app opens, a Mintegral component registers to observe when the app moves between the foreground and background. Advertising software can process device and app information during initialization, before an ad appears. Jellush instructs Unity Ads to use non-personalized ads and sends Mintegral a negative consent signal and a do-not-track instruction before initializing AdMob.
+
+When your choices and the game's age and regional checks allow an ad request, AdMob can ask eligible partners to bid for the same space. The partners depend on the version, market and active ad settings. They can include the two SDK providers above, [InMobi Exchange](https://advertising.inmobi.com/privacy-policy), [PubMatic](https://pubmatic.com/legal/privacy-policy/) and [Magnite](https://www.magnite.com/legal/advertising-platform-privacy-policy/). [Index Exchange](https://www.indexexchange.com/privacy/exchange-platform-privacy-policy/) may receive bid requests if approved and enabled through AdMob. It has no separate SDK in this release.
+
+A partner may receive a request even if its ad is never shown. The request can include the app name, ad format, device and operating system information, IP address, approximate location, privacy choices and permitted identifiers. Advertising SDKs may also process app usage times, ad views, taps, video playback and technical diagnostics. Partners use this information to operate their services, bid, deliver and measure ads, and detect fraud. Where your choices and device permissions allow, partners may use advertising identifiers to measure ads across apps.
 
 You can review your choices in the game's advertising privacy settings and in your device settings. For partner-specific options, see [InMobi's opt-out page](https://advertising.inmobi.com/page/opt-out/), [PubMatic's privacy choices](https://pubmatic.com/legal/your-privacy-choices/) and the privacy policies linked above.
 
@@ -105,9 +109,11 @@ Locally stored gameplay data generally remains until removed through available a
 
 Google processes advertising and related diagnostic data under its own retention and deletion policies.
 
-You may request information about the processing or deletion of data associated with your use of Jellush by contacting:
+### Request deletion of specific data
 
-**info@dagtstudio.com**
+You can request deletion of specific data without closing your online profile. Email [info@dagtstudio.com](mailto:info@dagtstudio.com) with the subject **Jellush data deletion**. Tell us what to remove, such as a support conversation, and provide enough context to locate it, such as the date and the address you used to contact us. Never send a password, a recovery code, a Google token or a payment receipt. We may need to verify your request. We will explain if we need to keep a record for fraud prevention or to meet a legal obligation.
+
+To remove a cloud save, use [Google Play Games data controls](https://support.google.com/googleplay/answer/9130646?hl=en). To remove the whole invitation profile, use the [profile deletion page](https://jellush-rank-production.dagtstudio.workers.dev/delete). The retention periods under **Deleting an online profile** apply.
 
 We will review requests and take appropriate action in accordance with applicable law and available technical identification and deletion capabilities.
 
